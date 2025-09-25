@@ -1,7 +1,7 @@
 import { mongooseAdapter } from '@payloadcms/db-mongodb'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { myLocationField } from 'location-picker'
 import { MongoMemoryReplSet } from 'mongodb-memory-server'
-import { myLocationField } from 'my-location-field'
 import path from 'path'
 import { buildConfig } from 'payload'
 import sharp from 'sharp'

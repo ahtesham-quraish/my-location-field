@@ -25,8 +25,8 @@ export const myLocationField =
             type: 'point',
             admin: {
               components: {
-                Cell: 'my-location-field/components#LocationCell',
-                Field: 'my-location-field/components#LocationField',
+                Cell: 'location-picker/components#LocationCell',
+                Field: 'location-picker/components#LocationField',
               },
             },
             label: 'Location',

@@ -1,7 +1,7 @@
-import { LocationCell as LocationCell_5209ec7f0afdcc1d538db2ab8ac990eb } from 'my-location-field/components'
-import { LocationField as LocationField_5209ec7f0afdcc1d538db2ab8ac990eb } from 'my-location-field/components'
+import { LocationCell as LocationCell_5c6d4f97a43e32a3f7e7af6a22410708 } from '@ahtesham/location-picker/components'
+import { LocationField as LocationField_5c6d4f97a43e32a3f7e7af6a22410708 } from '@ahtesham/location-picker/components'
 
 export const importMap = {
-  "my-location-field/components#LocationCell": LocationCell_5209ec7f0afdcc1d538db2ab8ac990eb,
-  "my-location-field/components#LocationField": LocationField_5209ec7f0afdcc1d538db2ab8ac990eb
+  'location-picker/components#LocationCell': LocationCell_5c6d4f97a43e32a3f7e7af6a22410708,
+  'location-picker/components#LocationField': LocationField_5c6d4f97a43e32a3f7e7af6a22410708,
 }

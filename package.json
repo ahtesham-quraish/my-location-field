@@ -1,9 +1,14 @@
 {
-  "name": "@ahtesham/my-location-field",
-  "version": "1.0.1",
+  "name": "@ahtesham/location-picker",
+  "version": "1.0.2",
   "description": "A location picker plugin for Payload CMS with Leaflet and address search.",
   "license": "MIT",
   "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
   "exports": {
     ".": {
       "import": "./dist/index.js",
@@ -22,55 +27,61 @@
       "types": "./dist/components/index.d.ts"
     }
   },
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "files": [
-    "dist"
-  ],
   "scripts": {
     "build": "pnpm copyfiles && pnpm build:types && pnpm build:swc",
     "build:swc": "swc ./src -d ./dist --config-file .swcrc --strip-leading-paths",
     "build:types": "tsc --outDir dist --rootDir ./src",
     "clean": "rimraf {dist,*.tsbuildinfo}",
     "copyfiles": "copyfiles -u 1 \"src/**/*.{html,css,scss,ttf,woff,woff2,eot,svg,jpg,png,json}\" dist/",
-    "prepublishOnly": "pnpm clean && pnpm build"
+    "prepublishOnly": "pnpm clean && pnpm build",
+    "dev": "next dev dev --turbo",
+    "dev:payload": "cross-env PAYLOAD_CONFIG_PATH=./dev/payload.config.ts payload",
+    "generate:types": "pnpm dev:payload generate:types",
+    "generate:importmap": "pnpm dev:payload generate:importmap",
+    "lint": "eslint",
+    "lint:fix": "eslint ./src --fix",
+    "test": "pnpm test:int && pnpm test:e2e",
+    "test:int": "vitest",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.2",
+    "leaflet": "^1.9.4",
+    "leaflet-control-geocoder": "^3.3.1"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3.2.0",
-    "@payloadcms/db-mongodb": "3.37.0",
-    "@payloadcms/db-postgres": "3.37.0",
-    "@payloadcms/db-sqlite": "3.37.0",
-    "@payloadcms/eslint-config": "3.9.0",
-    "@payloadcms/next": "3.37.0",
-    "@payloadcms/richtext-lexical": "3.37.0",
-    "@payloadcms/ui": "3.37.0",
-    "@playwright/test": "^1.52.0",
-    "@swc-node/register": "1.10.9",
-    "@swc/cli": "0.6.0",
-    "@types/leaflet": "^1.9.20",
     "@types/node": "^22.5.4",
+    "@types/leaflet": "^1.9.20",
     "@types/react": "19.1.8",
     "@types/react-dom": "19.1.6",
+    "typescript": "5.7.3",
+    "tsup": "^8.5.0",
+    "rimraf": "3.0.2",
     "copyfiles": "2.4.1",
-    "cross-env": "^7.0.3",
-    "eslint": "^9.23.0",
-    "eslint-config-next": "15.4.4",
-    "graphql": "^16.8.1",
-    "mongodb-memory-server": "10.1.4",
-    "next": "15.4.4",
-    "open": "^10.1.0",
+    "vitest": "^3.1.2",
+    "@swc/cli": "0.6.0",
+    "@swc-node/register": "1.10.9",
     "payload": "3.37.0",
-    "prettier": "^3.4.2",
-    "qs-esm": "7.0.2",
+    "next": "15.4.4",
+    "@payloadcms/next": "3.37.0",
+    "@payloadcms/ui": "3.37.0",
+    "@payloadcms/richtext-lexical": "3.37.0",
+    "@payloadcms/eslint-config": "3.9.0",
+    "@payloadcms/db-sqlite": "3.37.0",
+    "@payloadcms/db-postgres": "3.37.0",
+    "@payloadcms/db-mongodb": "3.37.0",
+    "graphql": "^16.8.1",
     "react": "19.1.0",
     "react-dom": "19.1.0",
-    "rimraf": "3.0.2",
-    "sharp": "0.34.2",
-    "sort-package-json": "^2.10.0",
-    "tsup": "^8.5.0",
-    "typescript": "5.7.3",
+    "eslint": "^9.23.0",
+    "eslint-config-next": "15.4.4",
+    "prettier": "^3.4.2",
     "vite-tsconfig-paths": "^5.1.4",
-    "vitest": "^3.1.2"
+    "@playwright/test": "^1.52.0",
+    "sort-package-json": "^2.10.0",
+    "mongodb-memory-server": "10.1.4",
+    "open": "^10.1.0",
+    "sharp": "0.34.2"
   },
   "peerDependencies": {
     "payload": "^3.37.0",
@@ -92,6 +103,11 @@
     "leaflet",
     "geocoder"
   ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ahtesham-quraish/my-location-field"
+  },
+  "author": "Ahtesham Quraish",
   "pnpm": {
     "onlyBuiltDependencies": [
       "sharp",
@@ -99,16 +115,5 @@
       "unrs-resolver"
     ]
   },
-  "registry": "https://registry.npmjs.org/",
-  "dependencies": {
-    "dotenv": "^17.2.2",
-    "leaflet": "^1.9.4",
-    "leaflet-control-geocoder": "^3.3.1"
-  },
-  "author": "Ahtesham Quraish",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/ahtesham-quraish/my-location-field"
-  },
-  "packageManager": "pnpm@10.15.1+sha512.34e538c329b5553014ca8e8f4535997f96180a1d0f614339357449935350d924e22f8614682191264ec33d1462ac21561aff97f6bb18065351c162c7e8f6de67"
+  "packageManager": "pnpm@10.15.1"
 }
