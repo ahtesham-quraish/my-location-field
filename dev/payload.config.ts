@@ -1,15 +1,15 @@
 import { mongooseAdapter } from '@payloadcms/db-mongodb'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { MongoMemoryReplSet } from 'mongodb-memory-server'
+import { myLocationField } from 'my-location-field'
 import path from 'path'
 import { buildConfig } from 'payload'
-import { myLocationField } from 'my-location-field'
 import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
+import { Users } from './collections/Users.js'
 import { testEmailAdapter } from './helpers/testEmailAdapter.js'
 import { seed } from './seed.js'
-
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
@@ -36,9 +36,20 @@ const buildConfigWithMemoryDB = async () => {
       },
     },
     collections: [
+      Users,
       {
         slug: 'posts',
-        fields: [],
+        fields: [
+          { name: 'title', type: 'text' },
+          { name: 'author', type: 'text' },
+        ],
+      },
+      {
+        slug: 'places',
+        fields: [
+          { name: 'title', type: 'text' },
+          // plugin will inject "location" field here
+        ],
       },
       {
         slug: 'media',
@@ -50,7 +61,7 @@ const buildConfigWithMemoryDB = async () => {
     ],
     db: mongooseAdapter({
       ensureIndexes: true,
-      url: process.env.DATABASE_URI || '',
+      url: process.env.MONGODB_URI || '',
     }),
     editor: lexicalEditor(),
     email: testEmailAdapter,

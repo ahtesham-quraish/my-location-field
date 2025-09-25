@@ -1,9 +1,7 @@
-import { BeforeDashboardClient as BeforeDashboardClient_fc6e7dd366b9e2c8ce77d31252122343 } from 'my-location-field/client'
-import { BeforeDashboardServer as BeforeDashboardServer_c4406fcca100b2553312c5a3d7520a3f } from 'my-location-field/rsc'
+import { LocationCell as LocationCell_5209ec7f0afdcc1d538db2ab8ac990eb } from 'my-location-field/components'
+import { LocationField as LocationField_5209ec7f0afdcc1d538db2ab8ac990eb } from 'my-location-field/components'
 
 export const importMap = {
-  'my-location-field/client#BeforeDashboardClient':
-    BeforeDashboardClient_fc6e7dd366b9e2c8ce77d31252122343,
-  'my-location-field/rsc#BeforeDashboardServer':
-    BeforeDashboardServer_c4406fcca100b2553312c5a3d7520a3f,
+  "my-location-field/components#LocationCell": LocationCell_5209ec7f0afdcc1d538db2ab8ac990eb,
+  "my-location-field/components#LocationField": LocationField_5209ec7f0afdcc1d538db2ab8ac990eb
 }

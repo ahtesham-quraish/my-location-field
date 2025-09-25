@@ -20,6 +20,7 @@ export const defaultESLintIgnores = [
   '**/build/',
   '**/node_modules/',
   '**/temp/',
+  '**/tsup.config.ts',
 ]
 
 export default [
@@ -36,7 +37,14 @@ export default [
         ecmaVersion: 'latest',
         projectService: {
           maximumDefaultProjectFileMatchCount_THIS_WILL_SLOW_DOWN_LINTING: 40,
-          allowDefaultProject: ['scripts/*.ts', '*.js', '*.mjs', '*.spec.ts', '*.d.ts'],
+          allowDefaultProject: [
+            'scripts/*.ts',
+            '*.js',
+            '*.mjs',
+            '*.spec.ts',
+            '*.d.ts',
+            '*.config.ts',
+          ],
         },
         // projectService: true,
         tsconfigRootDir: import.meta.dirname,
